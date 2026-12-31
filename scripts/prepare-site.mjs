@@ -23,4 +23,19 @@ for (const required of ["index.html", "app.js", "styles.css", "plan.js", "books.
   if (!fs.existsSync(path.join(siteRoot, required))) throw new Error(`Arquivo obrigatório ausente: ${required}`);
 }
 fs.cpSync(siteRoot, path.resolve("public"), { recursive: true });
-console.log("Caminho da Palavra preparado: public/ contém o site estático completo.");
+
+// Keep the refinement inline so it is available with the cached PWA shell,
+// including when the app is opened offline after its first successful visit.
+const indexPath = path.resolve("public/index.html");
+let html = fs.readFileSync(indexPath, "utf8");
+const polishCss = fs.readFileSync("bundle/polish.css", "utf8");
+const polishJs = fs.readFileSync("bundle/polish.js", "utf8");
+if (!html.includes('id="caminho-polish-style"')) {
+  html = html.replace("</head>", `<style id="caminho-polish-style">\n${polishCss}\n</style>\n</head>`);
+}
+if (!html.includes('id="caminho-polish-motion"')) {
+  html = html.replace("</body>", `<script id="caminho-polish-motion">\n${polishJs}\n</script>\n</body>`);
+}
+fs.writeFileSync(indexPath, html, "utf8");
+
+console.log("Caminho da Palavra preparado: site estático completo, com acabamento visual e movimentos acessíveis.");
