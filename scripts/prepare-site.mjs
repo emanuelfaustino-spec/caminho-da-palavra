@@ -16,7 +16,16 @@ fs.rmSync(".deploy-source", { recursive: true, force: true });
 fs.rmSync("public", { recursive: true, force: true });
 fs.mkdirSync(".deploy-source", { recursive: true });
 fs.mkdirSync("public", { recursive: true });
-execFileSync("unzip", ["-q", ".site-bundle.zip", "-d", ".deploy-source"]);
+if (process.platform === "win32") {
+  execFileSync("powershell.exe", [
+    "-NoProfile",
+    "-NonInteractive",
+    "-Command",
+    "Expand-Archive -LiteralPath '.site-bundle.zip' -DestinationPath '.deploy-source' -Force",
+  ], { stdio: "inherit" });
+} else {
+  execFileSync("unzip", ["-q", ".site-bundle.zip", "-d", ".deploy-source"]);
+}
 
 const siteRoot = path.resolve(".deploy-source/caminho-da-palavra-2027");
 for (const required of ["index.html", "app.js", "styles.css", "plan.js", "books.js", "sw.js", "manifest.webmanifest"]) {
