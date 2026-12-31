@@ -262,3 +262,7 @@ body[data-theme="dark"] .chapter-check-item.done{background:rgba(185,201,184,.12
 body[data-theme="dark"] .chapter-check-item.done .chapter-check-mark{background:#667f69;border-color:#667f69}
 body[data-theme="dark"] .button-primary{background:#536e5b;border-color:#536e5b}
 body[data-theme="dark"] .button-primary:hover{background:#617d68}
+
+.week-day.partial i{background:var(--cw-gold);box-shadow:0 0 0 3px rgba(167,138,91,.15)}
+.calendar-day.partial{border-color:rgba(167,138,91,.48);background:rgba(167,138,91,.08)}
+.day-list-item.partial .day-list-status{color:var(--cw-gold)}
