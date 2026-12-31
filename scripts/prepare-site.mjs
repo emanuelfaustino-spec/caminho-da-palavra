@@ -47,8 +47,17 @@ const indexPath = path.resolve("public/index.html");
 let html = fs.readFileSync(indexPath, "utf8");
 const polishCss = fs.readFileSync("bundle/polish.css", "utf8");
 const polishJs = fs.readFileSync("bundle/polish.js", "utf8");
+const profileCss = fs.readFileSync("bundle/profile.css", "utf8");
+const profileJs = fs.readFileSync("bundle/profile.js", "utf8");
 if (!html.includes('id="caminho-polish-style"')) {
   html = html.replace("</head>", `<style id="caminho-polish-style">\n${polishCss}\n</style>\n</head>`);
+}
+if (!html.includes('id="caminho-profile-style"')) {
+  html = html.replace("</head>", `<style id="caminho-profile-style">\n${profileCss}\n</style>\n</head>`);
+}
+// Profile storage routing must run in <head>, before the original app reads its state.
+if (!html.includes('id="caminho-profile-system"')) {
+  html = html.replace("</head>", `<script id="caminho-profile-system">\n${profileJs}\n</script>\n</head>`);
 }
 if (!html.includes('id="caminho-polish-motion"')) {
   html = html.replace("</body>", `<script id="caminho-polish-motion">\n${polishJs}\n</script>\n</body>`);
