@@ -57,5 +57,6 @@ jobs:
           grep -q 'heroGreeting' public/index.html
           grep -q 'sheetWelcomeTitle' public/index.html
           grep -q 'cw-clay' public/index.html
+          grep -q 'grid-template-columns:repeat(7,minmax(0,1fr))' public/index.html
           grep -q 'caminho-profile-system' public/index.html
           grep -q 'cwp:profiles' public/index.html
