@@ -17,7 +17,13 @@
   const readState = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-      return saved && typeof saved === "object" ? { ...DEFAULT_STATE, ...saved } : { ...DEFAULT_STATE };
+      if (!saved || typeof saved !== "object") return { ...DEFAULT_STATE };
+      const restored = { ...DEFAULT_STATE, ...saved };
+      // Versões anteriores não guardavam se o convite inicial já havia sido resolvido.
+      if (typeof saved.permissionPromptResolved !== "boolean") {
+        restored.permissionPromptResolved = saved.enabled === true;
+      }
+      return restored;
     } catch {
       return { ...DEFAULT_STATE };
     }
@@ -37,6 +43,7 @@
   const permissionLabel = () => {
     if (!("Notification" in window)) return "Este navegador não oferece notificações.";
     if (Notification.permission === "denied") return "Notificações bloqueadas no navegador. Altere a permissão nas configurações do site.";
+    if (Notification.permission !== "granted") return "Ative os lembretes para receber os convites diários neste aparelho.";
     if (!state.enabled) return "Ative os lembretes para receber os convites diários neste aparelho.";
     return "Lembretes ativados. Os horários são verificados enquanto o site permanece aberto.";
   };
@@ -173,6 +180,7 @@
     }
     if (Notification.permission === "granted") {
       state.enabled = true;
+      state.permissionPromptResolved = true;
       state.last = "";
       save();
       updateUI();

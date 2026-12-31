@@ -48,3 +48,10 @@ test("após limpar os dados, reconhece a permissão já concedida pelo Chrome e 
   assert.match(source, /o Chrome já permite notificações neste aparelho/);
   assert.match(source, /if \(permission === "default"\) permission = await Notification\.requestPermission\(\)/);
 });
+
+test("preserva a escolha de quem já ativou lembretes na versão anterior", () => {
+  assert.match(source, /typeof saved\.permissionPromptResolved !== "boolean"/);
+  assert.match(source, /restored\.permissionPromptResolved = saved\.enabled === true/);
+  assert.match(source, /state\.permissionPromptResolved = true/);
+  assert.match(source, /Notification\.permission !== "granted"/);
+});
