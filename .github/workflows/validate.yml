@@ -31,3 +31,11 @@ jobs:
           test -s .deploy-source/caminho-da-palavra-2027/sw.js
           test -s .deploy-source/caminho-da-palavra-2027/manifest.webmanifest
           test -s .deploy-source/caminho-da-palavra-2027/assets/icon-192.png
+      - name: Build the Netlify publish directory
+        run: node scripts/prepare-site.mjs
+      - name: Verify the final static output
+        run: |
+          test -s public/index.html
+          grep -q 'caminho-polish-style' public/index.html
+          grep -q 'caminho-polish-motion' public/index.html
+          grep -q 'prefers-reduced-motion' public/index.html
