@@ -62,8 +62,13 @@ jobs:
           grep -q 'cw-clay' public/index.html
           grep -q 'grid-template-columns:repeat(7,minmax(0,1fr))' public/index.html
           grep -q 'data-plan-mode="interleaved"' public/index.html
+          grep -q 'data-plan-mode="dynamic"' public/index.html
+          grep -q 'sheetOpeningPrayerText' public/index.html
           grep -q 'switchReadingPlan' public/app.js
-          grep -q 'INTERLEAVED_PLAN' public/plan.js
+          grep -q 'DYNAMIC_PLAN' public/plan.js
+          grep -q 'DYNAMIC_PLAN_REPEAT_SLOTS' public/plan.js
+          grep -q 'Leitura dinâmica' public/app.js
           grep -q ':plan-365' public/app.js
+          grep -q ':plan-dynamic' public/app.js
           grep -q 'caminho-profile-system' public/index.html
           grep -q 'cwp:profiles' public/index.html

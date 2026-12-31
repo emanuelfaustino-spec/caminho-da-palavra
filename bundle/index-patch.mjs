@@ -76,6 +76,12 @@ replaceOne(
       '<span class="plan-mode-copy">Leia partes diferentes da Bíblia no mesmo dia, em três trilhas que avançam juntas.</span>' +
       '<span class="plan-mode-detail">Antigo Testamento · Sabedoria · Novo Testamento</span>' +
     '</button>' +
+    '<button type="button" class="plan-mode-option" data-plan-mode="dynamic" aria-pressed="false">' +
+      '<span class="plan-mode-kicker">RITMO VARIADO</span>' +
+      '<strong>Leitura dinâmica</strong>' +
+      '<span class="plan-mode-copy">Cinco capítulos de segunda a sexta, três no sábado e dois no domingo, em uma seleção variada de livros.</span>' +
+      '<span class="plan-mode-detail">1.334 capítulos únicos · releituras somente ao final</span>' +
+    '</button>' +
   '</div><p class="plan-mode-caption" id="planModeCaption"></p>',
   "plan-mode-picker"
 );
@@ -89,6 +95,11 @@ replaceOne(
   /(Fim de semana leve)(<\/span>)/,
   '<span id="calendarLegendWeekend">Fim de semana</span>$2',
   "calendar-weekend-legend"
+);
+replaceOne(
+  /(<p class="sheet-subtitle" id="sheetDate">[\s\S]*?<\/p>)/,
+  '$1<div class="sheet-opening-prayer" id="sheetOpeningPrayer"><div class="sheet-prayer-symbol" aria-hidden="true">✧</div><div><small>ORAÇÃO INICIAL · ESPÍRITO SANTO</small><p id="sheetOpeningPrayerText"></p></div></div>',
+  "opening-prayer-before-reading"
 );
 
 fs.writeFileSync(file, html, "utf8");

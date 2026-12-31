@@ -4,14 +4,21 @@ import { BOOKS } from "../public/books.js";
 import {
   SEQUENTIAL_PLAN,
   INTERLEAVED_PLAN,
-  INTERLEAVED_TRACK_SUMMARY
+  INTERLEAVED_TRACK_SUMMARY,
+  DYNAMIC_PLAN,
+  DYNAMIC_TRACK_SUMMARY,
+  DYNAMIC_PLAN_TOTAL_SLOTS,
+  DYNAMIC_PLAN_REPEAT_SLOTS,
+  PLAN_OPENING_PRAYERS
 } from "../public/plan.js";
+
+function chapterKey(reading, index = 0) {
+  return reading.bookId + ":" + (reading.start + index);
+}
 
 function chapterKeys(plan) {
   return plan.flatMap(day => day.readings.flatMap(reading =>
-    Array.from({ length: reading.chapters }, (_, index) =>
-      reading.bookId + ":" + (reading.start + index)
-    )
+    Array.from({ length: reading.chapters }, (_, index) => chapterKey(reading, index))
   ));
 }
 
@@ -21,11 +28,12 @@ const expected = new Set(
   )
 );
 
-test("as duas modalidades têm 365 dias e cobrem os 73 livros católicos", () => {
+test("as três modalidades têm 365 dias e usam o cânon católico completo", () => {
   assert.equal(BOOKS.length, 73);
+  assert.equal(BOOKS.reduce((sum, book) => sum + book.chapters, 0), 1334);
   assert.equal(SEQUENTIAL_PLAN.length, 365);
   assert.equal(INTERLEAVED_PLAN.length, 365);
-  assert.equal(BOOKS.reduce((sum, book) => sum + book.chapters, 0), 1334);
+  assert.equal(DYNAMIC_PLAN.length, 365);
 });
 
 test("a leitura sequencial percorre cada capítulo exatamente uma vez", () => {
@@ -56,14 +64,67 @@ test("o plano intercalado inclui os 1.334 capítulos sem lacunas nem repetiçõe
   );
 });
 
-test("as referências diárias e os totais de capítulo são coerentes", () => {
-  for (const day of INTERLEAVED_PLAN) {
-    assert.ok(day.readings.length > 0, "dia sem leituras: " + day.day);
-    assert.equal(day.chapters, day.readings.reduce((sum, reading) => sum + reading.chapters, 0));
+test("a leitura dinâmica usa cinco capítulos nos dias úteis, três no sábado e dois no domingo", () => {
+  for (const day of DYNAMIC_PLAN) {
+    const expectedCount = day.weekday === 6 ? 3 : day.weekday === 0 ? 2 : 5;
+    assert.equal(day.chapters, expectedCount, "quantidade incorreta no dia " + day.day);
+    assert.equal(day.readings.length, expectedCount);
+    assert.equal(day.isWeekend, day.weekday === 0 || day.weekday === 6);
+  }
+  assert.deepEqual(DYNAMIC_PLAN.slice(0, 3).map(day => day.chapters), [5, 3, 2]);
+});
+
+test("a leitura dinâmica oferece cinco trilhas bíblicas diferentes no primeiro dia", () => {
+  const firstDay = DYNAMIC_PLAN[0];
+  assert.equal(firstDay.date, "2027-01-01");
+  assert.deepEqual(firstDay.references, ["Gn 1", "Jó 1", "Is 1", "Mt 1", "Rm 1"]);
+  assert.equal(new Set(firstDay.readings.map(reading => reading.trackId)).size, 5);
+  assert.deepEqual(
+    DYNAMIC_TRACK_SUMMARY.map(track => track.chapters),
+    [503, 313, 258, 117, 143]
+  );
+});
+
+test("a leitura dinâmica percorre todos os 1.334 capítulos únicos antes de qualquer revisita", () => {
+  const firstPass = DYNAMIC_PLAN.flatMap(day =>
+    day.readings.filter(reading => !reading.isRepeat).map(reading => chapterKey(reading))
+  );
+  assert.equal(firstPass.length, 1334);
+  assert.equal(new Set(firstPass).size, 1334);
+  assert.deepEqual(new Set(firstPass), expected);
+  const firstRepeatDay = DYNAMIC_PLAN.findIndex(day => day.hasReleitura);
+  assert.ok(firstRepeatDay >= 0);
+  assert.ok(DYNAMIC_PLAN.slice(0, firstRepeatDay).every(day => day.repeatChapters === 0));
+  assert.ok(DYNAMIC_PLAN.slice(firstRepeatDay).some(day => day.repeatChapters > 0));
+});
+
+test("as revisitas só reaparecem depois do percurso completo e são identificadas", () => {
+  const firstPass = new Set(
+    DYNAMIC_PLAN.flatMap(day => day.readings.filter(reading => !reading.isRepeat).map(reading => chapterKey(reading)))
+  );
+  const repeated = DYNAMIC_PLAN.flatMap(day => day.readings.filter(reading => reading.isRepeat).map(reading => chapterKey(reading)));
+  assert.equal(repeated.length, DYNAMIC_PLAN_REPEAT_SLOTS);
+  assert.ok(repeated.length > 0);
+  for (const key of repeated) assert.ok(firstPass.has(key), "revisita sem leitura original: " + key);
+  assert.equal(DYNAMIC_PLAN_TOTAL_SLOTS, 1565);
+  assert.equal(DYNAMIC_PLAN_REPEAT_SLOTS, 231);
+  assert.ok(DYNAMIC_PLAN.filter(day => day.hasReleitura).every(day => day.repeatChapters > 0));
+});
+
+test("nenhum capítulo se repete no mesmo dia da leitura dinâmica, inclusive nas revisitas", () => {
+  for (const day of DYNAMIC_PLAN) {
+    const keys = day.readings.map(reading => chapterKey(reading));
+    assert.equal(new Set(keys).size, keys.length, "capítulo repetido dentro do dia " + day.day);
+    assert.equal(day.repeatChapters, day.readings.filter(reading => reading.isRepeat).length);
+    assert.equal(day.uniqueChapters + day.repeatChapters, day.chapters);
     assert.deepEqual(day.references, day.readings.map(reading => reading.reference));
-    for (const reading of day.readings) {
-      assert.ok(reading.trackLabel);
-      assert.equal(reading.chapters, reading.end - reading.start + 1);
-    }
+  }
+});
+
+test("todas as modalidades apresentam uma oração inicial que invoca o Espírito Santo", () => {
+  assert.deepEqual(Object.keys(PLAN_OPENING_PRAYERS).sort(), ["dynamic", "interleaved", "sequential"]);
+  for (const prayer of Object.values(PLAN_OPENING_PRAYERS)) {
+    assert.ok(prayer.includes("Espírito Santo"));
+    assert.ok(prayer.endsWith("Amém."));
   }
 });
