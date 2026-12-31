@@ -33,6 +33,13 @@ for (const required of ["index.html", "app.js", "styles.css", "plan.js", "books.
 }
 fs.cpSync(siteRoot, path.resolve("public"), { recursive: true });
 
+// Patch the app source without changing the original verified archive.
+execFileSync(process.execPath, ["bundle/app-patch.mjs"], { stdio: "inherit" });
+
+// Ensure installed PWAs check a fresh service-worker script after each deploy.
+const serviceWorkerPath = path.resolve("public/sw.js");
+fs.appendFileSync(serviceWorkerPath, "\n// Caminho da Palavra build marker: " + (process.env.COMMIT_REF || process.env.DEPLOY_ID || Date.now()) + "\n", "utf8");
+
 // Keep the refinement inline so it is available with the cached PWA shell,
 // including when the app is opened offline after its first successful visit.
 const indexPath = path.resolve("public/index.html");
