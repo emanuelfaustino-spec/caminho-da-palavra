@@ -28,3 +28,33 @@ body[data-theme="dark"] .cwp-profile-chip{background:rgba(32,42,35,.94);color:#e
 @keyframes cwpProfileIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:600px){.cwp-profile-overlay{padding:15px}.cwp-profile-dialog{padding:29px 20px 22px;border-radius:21px}.cwp-profile-entry{flex-direction:column}.cwp-profile-entry button{min-height:44px}.cwp-profile-chip{top:auto;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));padding:9px 11px;max-width:calc(100vw - 24px)}}
 @media(prefers-reduced-motion:reduce){.cwp-profile-dialog{animation:none}}
+
+
+/* Convite de notificações: modal editorial, diferente do seletor de perfil. */
+.cwp-reminder-overlay{position:fixed;inset:0;z-index:11000;display:grid;place-items:center;padding:20px;background:rgba(20,29,24,.7);backdrop-filter:blur(15px) saturate(.78);-webkit-backdrop-filter:blur(15px) saturate(.78);animation:cwpReminderFade .22s ease both}
+.cwp-reminder-dialog{position:relative;overflow:hidden;width:min(100%,470px);padding:34px clamp(22px,5vw,38px) 25px;border:1px solid rgba(196,166,117,.38);border-radius:28px;background:radial-gradient(ellipse at 50% -18%,rgba(198,166,113,.19),transparent 55%),linear-gradient(155deg,#fffefa 0%,#f7f1e6 100%);color:#27372e;text-align:center;box-shadow:0 32px 100px rgba(0,0,0,.36);animation:cwpReminderRise .38s cubic-bezier(.2,.8,.2,1) both}
+.cwp-reminder-dialog:before,.cwp-reminder-dialog:after{position:absolute;left:24px;right:24px;height:1px;content:"";background:linear-gradient(90deg,transparent,rgba(167,138,91,.55),transparent)}
+.cwp-reminder-dialog:before{top:13px}.cwp-reminder-dialog:after{bottom:12px}
+.cwp-reminder-ornament{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 18px;border:1px solid rgba(167,138,91,.43);border-radius:50%;background:radial-gradient(circle at 40% 30%,#fffdf6,#e9dcc3);box-shadow:0 8px 24px rgba(120,94,56,.13),inset 0 0 0 5px rgba(255,255,255,.55)}
+.cwp-reminder-ornament span{color:#98784b;font:400 1.65rem/1 Georgia,serif;text-shadow:0 2px 8px rgba(152,120,75,.2)}
+.cwp-reminder-kicker{margin:0 0 12px;color:#9a7850;font:750 .59rem/1.5 system-ui,sans-serif;letter-spacing:.18em}
+.cwp-reminder-dialog h2{max-width:360px;margin:0 auto;color:#2d4035;font:500 clamp(1.8rem,7vw,2.35rem)/1.08 Georgia,serif;letter-spacing:-.045em}
+.cwp-reminder-description{max-width:350px;margin:13px auto 20px;color:#70756b;font:450 .87rem/1.7 system-ui,sans-serif}
+.cwp-reminder-schedule{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 auto 21px}
+.cwp-reminder-schedule span{min-width:61px;padding:8px 9px;border:1px solid rgba(167,138,91,.24);border-radius:999px;background:rgba(255,255,255,.72);color:#536b59;font:750 .7rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cwp-reminder-accept{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:52px;padding:13px 18px;border:0;border-radius:14px;background:linear-gradient(110deg,#405b49,#2e4638);color:#fffdf5;font:700 .86rem/1.2 system-ui,sans-serif;box-shadow:0 10px 23px rgba(46,70,56,.2);cursor:pointer;transition:transform .18s ease,filter .18s ease}
+.cwp-reminder-accept:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.cwp-reminder-accept:disabled{opacity:.7;cursor:wait;transform:none}
+.cwp-reminder-accept span{font-size:1.1rem}
+.cwp-reminder-later{margin:10px auto 0;padding:8px 14px;border:0;background:transparent;color:#7d776b;font:650 .76rem system-ui,sans-serif;cursor:pointer}
+.cwp-reminder-later:hover{color:#405b49}
+.cwp-reminder-footnote{margin:8px 0 0;color:#938b7c;font:450 .65rem/1.5 system-ui,sans-serif}
+body[data-theme="dark"] .cwp-reminder-dialog{background:radial-gradient(ellipse at 50% -18%,rgba(201,168,117,.17),transparent 55%),linear-gradient(155deg,#29352d 0%,#202a23 100%);color:#eee9dc;border-color:rgba(201,168,117,.3)}
+body[data-theme="dark"] .cwp-reminder-dialog h2{color:#f0eadf}
+body[data-theme="dark"] .cwp-reminder-description{color:#c4c0b4}
+body[data-theme="dark"] .cwp-reminder-schedule span{background:rgba(255,255,255,.05);border-color:rgba(201,168,117,.25);color:#d9c6a4}
+body[data-theme="dark"] .cwp-reminder-later{color:#c4b9a8}
+@keyframes cwpReminderFade{from{opacity:0}to{opacity:1}}
+@keyframes cwpReminderRise{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.cwp-reminder-overlay{padding:13px}.cwp-reminder-dialog{padding:30px 20px 23px;border-radius:23px}.cwp-reminder-ornament{width:54px;height:54px;margin-bottom:15px}.cwp-reminder-dialog h2{font-size:1.82rem}.cwp-reminder-description{font-size:.8rem;line-height:1.6}.cwp-reminder-schedule{gap:6px}.cwp-reminder-schedule span{min-width:57px;padding:8px 7px;font-size:.66rem}}
+@media(prefers-reduced-motion:reduce){.cwp-reminder-overlay,.cwp-reminder-dialog{animation:none}.cwp-reminder-accept{transition:none}}

@@ -39,16 +39,25 @@ jobs:
           grep -q 'caminho-polish-style' public/index.html
           grep -q 'caminho-polish-motion' public/index.html
           grep -q 'prefers-reduced-motion' public/index.html
-      - name: Verify both reading modes cover the Catholic canon
+          grep -q 'cwp-reminder-dialog' public/index.html
+          grep -q 'Mantenha esta página aberta' public/index.html
+          grep -q '06:00' public/index.html
+          grep -q '13:00' public/index.html
+      - name: Verify all reading plans
         run: node --test tests/plan-modes.test.mjs
-      - name: Check application scripts
+      - name: Verify saved reading position
+        run: node --test tests/resume.test.mjs
+      - name: Check application scripts and reminders
         run: |
           node --check public/app.js
           node --check bundle/app-patch.mjs
           node --check bundle/index-patch.mjs
           node --check bundle/plan-modes-patch.mjs
+          node --check bundle/resume-patch.mjs
+          node --check bundle/reminder-copy-patch.mjs
           node --check bundle/polish.js
           node --check bundle/profile.js
+          node --check bundle/reminders.js
           grep -q 'completedChapters' public/app.js
           grep -q 'Leitura concluída' public/app.js
           grep -q 'Um capítulo de cada vez' public/index.html
@@ -75,5 +84,11 @@ jobs:
           grep -q 'reminderEnable' public/index.html
           grep -q 'caminho-reminders' public/index.html
           grep -q 'assets/icon.svg' public/index.html
-          node --check bundle/reminders.js
+          grep -q 'readingResume' public/app.js
+          grep -q 'lectioResume' public/app.js
+          grep -q 'data-resume-current' public/app.js
+          grep -q 'cwpReminderAccept' public/index.html
+          grep -q 'permissionPromptResolved' public/index.html
+          grep -q 'o Chrome já permite notificações neste aparelho' public/index.html
           node --test tests/reminders.test.mjs
+          node --check tests/resume.test.mjs
