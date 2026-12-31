@@ -39,3 +39,11 @@ jobs:
           grep -q 'caminho-polish-style' public/index.html
           grep -q 'caminho-polish-motion' public/index.html
           grep -q 'prefers-reduced-motion' public/index.html
+      - name: Check application scripts
+        run: |
+          node --check public/app.js
+          node --check bundle/app-patch.mjs
+          node --check bundle/polish.js
+          grep -q 'completedChapters' public/app.js
+          grep -q 'data-toggle-chapter' public/app.js
+          grep -q 'getLocalPlanDay' public/app.js
