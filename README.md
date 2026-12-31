@@ -1,31 +1,33 @@
 # Caminho da Palavra — Bíblia em 365 dias (2027)
 
-Aplicação web católica, estática e mobile-first, para acompanhar a leitura integral da Bíblia ao longo de 2027.
+Aplicação web católica, estática e mobile-first para acompanhar a leitura integral da Bíblia ao longo de 2027.
 
-## Conteúdo
+## O que está incluído
 
 - 73 livros do cânon católico e 1.334 capítulos.
-- Cronograma de 365 dias, de Gênesis a Apocalipse.
-- Fins de semana com carga menor.
+- Cronograma de 365 dias, em sequência canônica de Gênesis a Apocalipse.
+- Fins de semana com carga mais leve.
 - Painel diário, calendário, biblioteca, caderno espiritual e Lectio Divina.
-- Progresso local no navegador, backup JSON, exportação CSV e suporte PWA/offline.
-- Sem conta, sem backend e sem coleta de anotações.
+- Progresso e anotações guardados no próprio navegador.
+- Exportação CSV, backup JSON e suporte PWA/offline.
+- Sem login, backend ou sincronização de dados pessoais.
 
-## Publicação no Netlify
+## Deploy Preview / Netlify
 
-O site é estático. A configuração deste repositório usa um pacote de origem compactado e o extrai para o diretório de publicação durante o build. Não há dependências de runtime nem etapa de compilação de framework.
+O repositório mantém o pacote do site em `bundle/site-bundle.b64`. Durante o build, `scripts/prepare-site.mjs` reconstrói e extrai o pacote, valida os arquivos essenciais e prepara o diretório `public/`.
 
-O Deploy Preview é criado a partir de um Pull Request quando a integração GitHub do Netlify e os Deploy Previews estiverem habilitados.
+O `netlify.toml` publica `public/`. Com a integração GitHub–Netlify e Deploy Previews habilitados, Pull Requests geram endereços de prévia. O fluxo usa apenas um site estático e não precisa de variáveis secretas.
 
-## Testes
+## Testes automáticos
 
-O projeto inclui testes de integridade do cronograma com Node.js:
+O GitHub Actions reconstrói o pacote e executa:
 ```bash
 npm test
 ```
+dentro de `caminho-da-palavra-2027`. Também verifica arquivos essenciais do PWA.
 
-Os testes cobrem o cânon, os 365 dias, os 1.334 capítulos, a carga mais leve de fim de semana, continuidade, totais mensais e indicadores de progresso.
+Para executar localmente, extraia `bundle/site-bundle.b64` para ZIP, descompacte e rode `npm test` na pasta extraída.
 
 ## Privacidade
 
-O progresso e as anotações são armazenados somente no navegador usado. Use a exportação de backup para transferir seus dados entre dispositivos.
+As marcações e anotações permanecem no armazenamento local do navegador. Elas não são enviadas ao GitHub nem ao Netlify. Exporte backups periódicos para transferir seus dados entre aparelhos.

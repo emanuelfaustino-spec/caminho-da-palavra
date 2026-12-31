@@ -1,0 +1,33 @@
+name: Validate Caminho da Palavra
+
+on:
+  pull_request:
+  push:
+    branches: [main, "preview/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Reconstruct site package
+        run: |
+          node -e "const fs=require('node:fs'); const b=fs.readFileSync('bundle/site-bundle.b64','utf8').trim(); fs.writeFileSync('.site-bundle.zip', Buffer.from(b,'base64'));"
+          unzip -q .site-bundle.zip -d .deploy-source
+      - name: Run reading-plan tests
+        working-directory: .deploy-source/caminho-da-palavra-2027
+        run: npm test
+      - name: Verify essential PWA files
+        run: |
+          test -s .deploy-source/caminho-da-palavra-2027/index.html
+          test -s .deploy-source/caminho-da-palavra-2027/sw.js
+          test -s .deploy-source/caminho-da-palavra-2027/manifest.webmanifest
+          test -s .deploy-source/caminho-da-palavra-2027/assets/icon-192.png
