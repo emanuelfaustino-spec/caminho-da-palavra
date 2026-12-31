@@ -13,7 +13,7 @@ function replaceOnce(needle, replacement, label) {
 }
 
 replaceOnce(
-  "const formatShortDate = key => new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'short', timeZone:'UTC' }).format(new Date(\`\${key}T00:00:00Z\)).replace('.', '').toUpperCase();",
+  "const formatShortDate = key => new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'short', timeZone:'UTC' }).format(new Date(\`\${key}T00:00:00Z\`)).replace('.', '').toUpperCase();",
   "const formatShortDate = key => new Intl.DateTimeFormat('pt-BR', { day:'2-digit', month:'short', timeZone:'UTC' }).format(new Date(key + 'T00:00:00Z')).replace('.', '').toUpperCase();\nfunction getLocalPlanDay(now = new Date()) {\n  const localDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());\n  const start = new Date(2027, 0, 1);\n  const nextYear = new Date(2028, 0, 1);\n  if (localDate < start) return 1;\n  if (localDate >= nextYear) return 365;\n  const elapsed = Date.UTC(localDate.getFullYear(), localDate.getMonth(), localDate.getDate()) - Date.UTC(2027, 0, 1);\n  return Math.floor(elapsed / 86400000) + 1;\n}",
   "date-local-helper"
 );
