@@ -56,5 +56,40 @@ replaceOne(
   "journal-sidecard"
 );
 
+replaceOne(
+  /(<section class="view" id="view-plano"[\s\S]*?<h1 id="planTitle">[\s\S]*?<\/h1><p)(>)/,
+  '$1 id="planIntroDescription"$2',
+  "plan-mode-description-id"
+);
+replaceOne(
+  /(<section class="view" id="view-plano"[\s\S]*?<div class="page-intro">[\s\S]*?<\/div>)/,
+  '$1<div class="plan-mode-picker" id="planModePicker" role="group" aria-label="Escolha como deseja ler a Bíblia">' +
+    '<button type="button" class="plan-mode-option active" data-plan-mode="sequential" aria-pressed="true">' +
+      '<span class="plan-mode-kicker">LEITURA SEQUENCIAL</span>' +
+      '<strong>Do início ao fim</strong>' +
+      '<span class="plan-mode-copy">Leia livro por livro, na ordem da Bíblia, de Gênesis até Apocalipse.</span>' +
+      '<span class="plan-mode-detail">73 livros · 1.334 capítulos</span>' +
+    '</button>' +
+    '<button type="button" class="plan-mode-option" data-plan-mode="interleaved" aria-pressed="false">' +
+      '<span class="plan-mode-kicker">PLANO ANUAL</span>' +
+      '<strong>365 dias</strong>' +
+      '<span class="plan-mode-copy">Leia partes diferentes da Bíblia no mesmo dia, em três trilhas que avançam juntas.</span>' +
+      '<span class="plan-mode-detail">Antigo Testamento · Sabedoria · Novo Testamento</span>' +
+    '</button>' +
+  '</div><p class="plan-mode-caption" id="planModeCaption"></p>',
+  "plan-mode-picker"
+);
+replaceOne(
+  /(<div class="plan-note"[\s\S]*?<p)(>)/,
+  '$1 id="planNoteText"$2',
+  "plan-mode-note-id"
+);
+
+replaceOne(
+  /(Fim de semana leve)(<\/span>)/,
+  '<span id="calendarLegendWeekend">Fim de semana</span>$2',
+  "calendar-weekend-legend"
+);
+
 fs.writeFileSync(file, html, "utf8");
-console.log("Textos da interface simplificados.");
+console.log("Textos da interface simplificados e seletor de modalidades adicionado.");

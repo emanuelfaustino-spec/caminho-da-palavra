@@ -140,5 +140,90 @@ replaceOnce(
   "mark-today-uses-current-date"
 );
 
+
+replaceOnce(
+  "import { READING_PLAN, getCurrentDayIndex, getStreak, getBookProgress, getMonthStats } from './plan.js';",
+  "import { READING_PLAN as SEQUENTIAL_PLAN, INTERLEAVED_PLAN, getStreak } from './plan.js';",
+  "import-plan-modes"
+);
+replaceOnce(
+  "const STORAGE_KEY = 'caminho-da-palavra-2027-v1';",
+  "const BASE_STORAGE_KEY = 'caminho-da-palavra-2027-v1';\nconst PLAN_MODE_KEY = BASE_STORAGE_KEY + ':selected-mode';\nlet planMode = localStorage.getItem(PLAN_MODE_KEY) === 'interleaved' ? 'interleaved' : 'sequential';\nlet STORAGE_KEY = planMode === 'interleaved' ? BASE_STORAGE_KEY + ':plan-365' : BASE_STORAGE_KEY;\nlet READING_PLAN = planMode === 'interleaved' ? INTERLEAVED_PLAN : SEQUENTIAL_PLAN;",
+  "plan-mode-storage"
+);
+replaceOnce(
+  "let installPrompt = null;",
+  "let installPrompt = null;\n\nfunction planModeLabel(mode = planMode) {\n  return mode === 'interleaved' ? '365 dias' : 'Do início ao fim';\n}\n\nfunction updatePlanModeUI() {\n  $$('[data-plan-mode]').forEach(button => {\n    const selected = button.dataset.planMode === planMode;\n    button.classList.toggle('active', selected);\n    button.setAttribute('aria-pressed', String(selected));\n  });\n  const interleaved = planMode === 'interleaved';\n  $('#planIntroDescription').textContent = interleaved\n    ? 'Um percurso de 365 dias com leituras intercaladas do Antigo Testamento, dos livros de Sabedoria e oração e do Novo Testamento.'\n    : 'Percorra a Bíblia livro por livro, na ordem canônica, de Gênesis a Apocalipse.';\n  $('#planModeCaption').textContent = interleaved\n    ? 'As três trilhas avançam em paralelo. Em um mesmo dia, você pode ler partes diferentes da Bíblia.'\n    : 'A leitura segue continuamente a ordem dos livros. O progresso desta modalidade fica separado do plano de 365 dias.';\n  $('#planNoteText').innerHTML = interleaved\n    ? '<strong>Como funciona o plano de 365 dias</strong> Cada dia combina trechos de até três trilhas: Antigo Testamento, Sabedoria e oração, e Novo Testamento. As 1.334 passagens de capítulo do cânon católico são distribuídas ao longo do ano, sem repetir nem deixar capítulos de fora.'\n    : '<strong>Como funciona a leitura sequencial</strong> Os capítulos seguem a ordem dos livros, de Gênesis até Apocalipse. O ritmo é distribuído ao longo do ano, com leituras menores nos fins de semana e sem alternar entre livros distantes.';\n  $('#calendarLegendWeekend').textContent = 'Fim de semana';\n}\n\nfunction switchReadingPlan(nextMode) {\n  if (!['sequential', 'interleaved'].includes(nextMode) || nextMode === planMode) return;\n  const previousTheme = state.theme;\n  if (!saveState()) return;\n  planMode = nextMode;\n  localStorage.setItem(PLAN_MODE_KEY, planMode);\n  STORAGE_KEY = planMode === 'interleaved' ? BASE_STORAGE_KEY + ':plan-365' : BASE_STORAGE_KEY;\n  READING_PLAN = planMode === 'interleaved' ? INTERLEAVED_PLAN : SEQUENTIAL_PLAN;\n  state = loadState();\n  state.theme = previousTheme;\n  activeDay = getLocalPlanDay(new Date());\n  recommendedDay = activeDay;\n  displayedMonth = Number(getDay(activeDay).date.slice(5,7)) - 1;\n  updatePlanModeUI();\n  closeDaySheet();\n  renderHome();\n  renderPlan();\n  renderLibrary();\n  renderJournal();\n  applyTheme();\n  saveState();\n  showToast('Plano alterado para ' + planModeLabel() + '. Seu progresso anterior foi preservado.');\n}",
+  "plan-mode-switcher"
+);
+replaceOnce(
+  "  $('#todayReadingTitle').textContent = day.references.join(' · ');\n  $('#todayReadingDescription').textContent = book.about;\n  const isOld = BOOKS.findIndex(item => item.id === book.id) < 46;\n  $('#todayReadingTags').innerHTML = `<span>${isOld ? 'Antigo Testamento' : 'Novo Testamento'}</span><span>${day.isWeekend ? 'Ritmo leve' : `${day.chapters} capítulos`}</span>`;",
+  "  $('#todayReadingTitle').textContent = day.references.join(' · ');\n  const tracksToday = [...new Set(day.readings.map(item => item.trackLabel).filter(Boolean))];\n  $('#todayReadingDescription').textContent = planMode === 'interleaved'\n    ? 'Leituras de hoje: ' + tracksToday.join(', ') + '.'\n    : book.about;\n  const isOld = BOOKS.findIndex(item => item.id === book.id) < 46;\n  $('#todayReadingTags').innerHTML = planMode === 'interleaved'\n    ? `<span>Plano intercalado</span><span>${day.chapters} capítulos</span>`\n    : `<span>${isOld ? 'Antigo Testamento' : 'Novo Testamento'}</span><span>${day.chapters} capítulos</span>`;",
+  "daily-reading-mode-labels"
+);
+replaceOnce(
+  "  const stats = getMonthStats(displayedMonth);\n  $('#monthTitle').textContent = `${monthNames[displayedMonth]} 2027`;\n  $('#monthSummary').textContent = `${stats.days} dias · ${stats.chapters} capítulos`;\n  const firstWeekday = new Date(Date.UTC(2027, displayedMonth, 1)).getUTCDay();\n  const monthDays = READING_PLAN.filter(day => Number(day.date.slice(5,7)) === displayedMonth + 1);",
+  "  const monthDays = READING_PLAN.filter(day => Number(day.date.slice(5,7)) === displayedMonth + 1);\n  const stats = { days: monthDays.length, chapters: monthDays.reduce((sum, day) => sum + day.chapters, 0) };\n  $('#monthTitle').textContent = `${monthNames[displayedMonth]} 2027`;\n  $('#monthSummary').textContent = `${stats.days} dias · ${stats.chapters} capítulos`;\n  const firstWeekday = new Date(Date.UTC(2027, displayedMonth, 1)).getUTCDay();",
+  "month-stats-follow-active-plan"
+);
+
+replaceOnce(
+  "  if (selector.options.length === 365) return;\n  selector.innerHTML = READING_PLAN.map",
+  "  if (selector.dataset.planMode === planMode && selector.options.length === 365) return;\n  selector.dataset.planMode = planMode;\n  selector.innerHTML = READING_PLAN.map",
+  "journal-follows-plan-mode"
+);
+replaceOnce(
+  "  document.addEventListener('click', event => {\n    const chapter = event.target.closest('[data-toggle-chapter]');",
+  "  document.addEventListener('click', event => {\n    const modeButton = event.target.closest('[data-plan-mode]');\n    if (modeButton) { switchReadingPlan(modeButton.dataset.planMode); return; }\n    const chapter = event.target.closest('[data-toggle-chapter]');",
+  "plan-mode-event"
+);
+replaceOnce(
+  "    plan: READING_PLAN,",
+  "    plan: READING_PLAN,\n    sequentialPlan: SEQUENTIAL_PLAN,\n    interleavedPlan: INTERLEAVED_PLAN,\n    planMode: () => planMode,\n    selectPlanMode: switchReadingPlan,",
+  "plan-mode-test-api"
+);
+replaceOnce(
+  "  displayedMonth = Number(getDay(activeDay).date.slice(5,7)) - 1;\n  applyTheme();",
+  "  displayedMonth = Number(getDay(activeDay).date.slice(5,7)) - 1;\n  updatePlanModeUI();\n  applyTheme();",
+  "initial-plan-mode-ui"
+);
+replaceOnce(
+  "    check('calendário mostra dias do mês', $('#calendarGrid').querySelectorAll('[data-open-day]').length === 31);",
+  "    check('calendário mostra dias do mês', $('#calendarGrid').querySelectorAll('[data-open-day]').length === 31);\n    check('plano sequencial e plano intercalado têm 365 dias', SEQUENTIAL_PLAN.length === 365 && INTERLEAVED_PLAN.length === 365);\n    const interleavedKeys = INTERLEAVED_PLAN.flatMap(day => day.readings.flatMap(item => Array.from({ length: item.chapters }, (_, index) => item.bookId + ':' + (item.start + index))));\n    check('plano intercalado percorre os 1.334 capítulos sem repetição', interleavedKeys.length === 1334 && new Set(interleavedKeys).size === 1334);\n    check('primeiro dia intercalado apresenta três trilhas', new Set(INTERLEAVED_PLAN[0].readings.map(item => item.trackId)).size === 3);",
+  "plan-mode-selftests"
+);
+
+replaceOnce(
+  "  const chapterRows = day.readings.flatMap(item => Array.from({ length: item.end - item.start + 1 }, (_, index) => ({ key: item.bookId + ':' + (item.start + index), label: item.short + ' ' + (item.start + index) })));",
+  "  let previousTrackLabel = '';\n  const chapterRows = day.readings.flatMap(item => Array.from({ length: item.end - item.start + 1 }, (_, index) => ({ key: item.bookId + ':' + (item.start + index), label: item.short + ' ' + (item.start + index), trackLabel: item.trackLabel || 'Leitura sequencial' }))).map(item => {\n    const showTrackLabel = item.trackLabel !== previousTrackLabel;\n    previousTrackLabel = item.trackLabel;\n    return { ...item, showTrackLabel };\n  });",
+  "day-sheet-track-metadata"
+);
+replaceOnce(
+  "    return '<button type=\"button\" class=\"chapter-check-item' + (done ? ' done' : '') + '\" data-toggle-chapter=\"' + escapeHtml(item.key) + '\" aria-pressed=\"' + done + '\"><span class=\"chapter-check-mark\" aria-hidden=\"true\">' + (done ? '✓' : '') + '</span><span class=\"chapter-check-label\">' + escapeHtml(item.label) + '</span><span class=\"chapter-check-state\">' + (done ? 'Lido' : 'Ler') + '</span></button>';",
+  "    return '<button type=\"button\" class=\"chapter-check-item' + (done ? ' done' : '') + '\" data-toggle-chapter=\"' + escapeHtml(item.key) + '\" aria-pressed=\"' + done + '\"><span class=\"chapter-check-mark\" aria-hidden=\"true\">' + (done ? '✓' : '') + '</span><span class=\"chapter-check-copy\">' + (item.showTrackLabel ? '<small class=\"chapter-check-track\">' + escapeHtml(item.trackLabel) + '</small>' : '') + '<span class=\"chapter-check-label\">' + escapeHtml(item.label) + '</span></span><span class=\"chapter-check-state\">' + (done ? 'Lido' : 'Ler') + '</span></button>';",
+  "day-sheet-track-labels"
+);
+
+
+replaceOnce(
+  "${day.chapters} capítulos${day.isWeekend ? ' · ritmo leve' : ''}",
+  "${day.chapters} capítulos${planMode === 'interleaved' ? ' · leituras intercaladas' : day.isWeekend ? ' · ritmo leve' : ''}",
+  "plan-day-list-mode"
+);
+replaceOnce(
+  "  link.download = 'cronograma-biblia-2027.csv';",
+  "  link.download = planMode === 'interleaved' ? 'plano-intercalado-365-dias.csv' : 'leitura-biblica-do-inicio-ao-fim.csv';",
+  "csv-export-mode"
+);
+replaceOnce(
+  "  const backup = { ...state, exportedAt: new Date().toISOString(), planYear: 2027 };",
+  "  const backup = { ...state, planMode, exportedAt: new Date().toISOString(), planYear: 2027 };",
+  "backup-includes-plan-mode"
+);
+replaceOnce(
+  "    const parsed = JSON.parse(await file.text());",
+  "    const parsed = JSON.parse(await file.text());\n    if ((parsed.planMode || 'sequential') !== planMode) throw new Error('Este backup pertence ao plano ' + (parsed.planMode === 'interleaved' ? '365 dias' : 'Do início ao fim') + '. Selecione essa modalidade antes de importar.');",
+  "backup-validates-plan-mode"
+);
 fs.writeFileSync(appPath, app, "utf8");
 console.log("App atualizado: data local, progresso por capítulo, migração do progresso antigo e backup compatível.");

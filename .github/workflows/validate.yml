@@ -39,11 +39,14 @@ jobs:
           grep -q 'caminho-polish-style' public/index.html
           grep -q 'caminho-polish-motion' public/index.html
           grep -q 'prefers-reduced-motion' public/index.html
+      - name: Verify both reading modes cover the Catholic canon
+        run: node --test tests/plan-modes.test.mjs
       - name: Check application scripts
         run: |
           node --check public/app.js
           node --check bundle/app-patch.mjs
           node --check bundle/index-patch.mjs
+          node --check bundle/plan-modes-patch.mjs
           node --check bundle/polish.js
           node --check bundle/profile.js
           grep -q 'completedChapters' public/app.js
@@ -58,5 +61,9 @@ jobs:
           grep -q 'sheetWelcomeTitle' public/index.html
           grep -q 'cw-clay' public/index.html
           grep -q 'grid-template-columns:repeat(7,minmax(0,1fr))' public/index.html
+          grep -q 'data-plan-mode="interleaved"' public/index.html
+          grep -q 'switchReadingPlan' public/app.js
+          grep -q 'INTERLEAVED_PLAN' public/plan.js
+          grep -q ':plan-365' public/app.js
           grep -q 'caminho-profile-system' public/index.html
           grep -q 'cwp:profiles' public/index.html

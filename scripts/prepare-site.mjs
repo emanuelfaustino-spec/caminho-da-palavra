@@ -35,6 +35,7 @@ fs.cpSync(siteRoot, path.resolve("public"), { recursive: true });
 
 // Patch the app source without changing the original verified archive.
 execFileSync(process.execPath, ["bundle/app-patch.mjs"], { stdio: "inherit" });
+execFileSync(process.execPath, ["bundle/plan-modes-patch.mjs"], { stdio: "inherit" });
 execFileSync(process.execPath, ["bundle/index-patch.mjs"], { stdio: "inherit" });
 
 // Ensure installed PWAs check a fresh service-worker script after each deploy.

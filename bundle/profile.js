@@ -25,7 +25,12 @@
   let activeProfile = profiles.find(item => item.id === activeId) || null;
   if (!activeProfile) { activeId = null; rawRemove(ACTIVE_PROFILE_KEY); }
   const profileStorageKey = id => APP_KEY + ':profile:' + encodeURIComponent(id);
-  const mapKey = key => key === APP_KEY && activeId ? profileStorageKey(activeId) : key;
+  const mapKey = key => {
+    if (!activeId) return key;
+    if (key === APP_KEY) return profileStorageKey(activeId);
+    if (key.startsWith(APP_KEY + ':')) return profileStorageKey(activeId) + key.slice(APP_KEY.length);
+    return key;
+  };
 
   Storage.prototype.getItem = function(key) { return nativeGet.call(this, mapKey(String(key))); };
   Storage.prototype.setItem = function(key, value) { return nativeSet.call(this, mapKey(String(key)), value); };
