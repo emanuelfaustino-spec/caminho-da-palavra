@@ -55,6 +55,7 @@ jobs:
           node --check bundle/plan-modes-patch.mjs
           node --check bundle/resume-patch.mjs
           node --check bundle/reminder-copy-patch.mjs
+          node --check bundle/plan-style.js
           node --check bundle/polish.js
           node --check bundle/profile.js
           node --check bundle/reminders.js
@@ -92,3 +93,11 @@ jobs:
           grep -q 'o Chrome já permite notificações neste aparelho' public/index.html
           node --test tests/reminders.test.mjs
           node --check tests/resume.test.mjs
+
+      - name: Verify reading-style onboarding and mobile cache refresh
+        run: |
+          grep -q 'caminho-plan-style-onboarding' public/index.html
+          grep -q 'cwp:reminder-prompt-resolved' public/index.html
+          grep -q 'caminho-palavra-2027-v2' public/sw.js
+          node --check bundle/plan-style.js
+          node --test tests/onboarding.test.mjs

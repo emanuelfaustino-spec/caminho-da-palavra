@@ -42,6 +42,12 @@ execFileSync(process.execPath, ["bundle/reminder-copy-patch.mjs"], { stdio: "inh
 
 // Ensure installed PWAs check a fresh service-worker script after each deploy.
 const serviceWorkerPath = path.resolve("public/sw.js");
+let serviceWorker = fs.readFileSync(serviceWorkerPath, "utf8");
+serviceWorker = serviceWorker.replace("caminho-palavra-2027-v1", "caminho-palavra-2027-v2");
+if (!serviceWorker.includes("caminho-palavra-2027-v2")) {
+  throw new Error("Não foi possível atualizar a versão do cache offline.");
+}
+fs.writeFileSync(serviceWorkerPath, serviceWorker, "utf8");
 fs.appendFileSync(serviceWorkerPath, "\n// Caminho da Palavra build marker: " + (process.env.COMMIT_REF || process.env.DEPLOY_ID || Date.now()) + "\n", "utf8");
 
 // Keep the refinement inline so it is available with the cached PWA shell,
@@ -53,6 +59,7 @@ const polishJs = fs.readFileSync("bundle/polish.js", "utf8");
 const profileCss = fs.readFileSync("bundle/profile.css", "utf8");
 const profileJs = fs.readFileSync("bundle/profile.js", "utf8");
 const remindersJs = fs.readFileSync("bundle/reminders.js", "utf8");
+const planStyleJs = fs.readFileSync("bundle/plan-style.js", "utf8");
 if (!html.includes('id="caminho-polish-style"')) {
   html = html.replace("</head>", `<style id="caminho-polish-style">\n${polishCss}\n</style>\n</head>`);
 }
@@ -68,6 +75,9 @@ if (!html.includes('id="caminho-polish-motion"')) {
 }
 if (!html.includes('id="caminho-reminders"')) {
   html = html.replace("</body>", `<script id="caminho-reminders">\n${remindersJs}\n</script>\n</body>`);
+}
+if (!html.includes('id="caminho-plan-style-onboarding"')) {
+  html = html.replace("</body>", `<script id="caminho-plan-style-onboarding">\n${planStyleJs}\n</script>\n</body>`);
 }
 fs.writeFileSync(indexPath, html, "utf8");
 

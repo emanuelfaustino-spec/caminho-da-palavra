@@ -112,6 +112,7 @@
     const overlay = document.getElementById("cwpReminderPrompt");
     if (overlay) overlay.remove();
     promptOpen = false;
+    window.dispatchEvent(new CustomEvent('cwp:reminder-prompt-resolved'));
   }
 
   function showPermissionPrompt() {
@@ -151,8 +152,11 @@
       const button = overlay.querySelector("#cwpReminderAccept");
       button.disabled = true;
       button.textContent = "Solicitando permissão…";
-      await requestPermissionAndActivate();
-      closePermissionPrompt();
+      try {
+        await requestPermissionAndActivate();
+      } finally {
+        closePermissionPrompt();
+      }
     });
     overlay.querySelector("#cwpReminderLater").addEventListener("click", () => {
       state.permissionPromptResolved = true;
