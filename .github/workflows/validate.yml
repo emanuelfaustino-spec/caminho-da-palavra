@@ -72,3 +72,8 @@ jobs:
           grep -q ':plan-dynamic' public/app.js
           grep -q 'caminho-profile-system' public/index.html
           grep -q 'cwp:profiles' public/index.html
+          grep -q 'reminderEnable' public/index.html
+          grep -q 'caminho-reminders' public/index.html
+          grep -q 'assets/icon.svg' public/index.html
+          node --check bundle/reminders.js
+          node --test tests/reminders.test.mjs

@@ -459,3 +459,20 @@ body[data-theme="dark"] .chapter-check-track{color:var(--cw-clay)}
   .sheet-opening-prayer p{font-size:.77rem;line-height:1.6}
 }
 @media(prefers-reduced-motion:reduce){.plan-mode-option:after{transition:none}}
+
+/* Daily reading reminders */
+.reminder-card{margin:22px 0 34px;padding:clamp(18px,3vw,26px);border:1px solid rgba(167,138,91,.23);border-radius:22px;background:linear-gradient(125deg,#fffdf8,#f1eadc 78%,#eee5d7);box-shadow:0 12px 32px rgba(45,45,36,.055)}
+.reminder-card-top{display:flex;align-items:flex-start;gap:15px}
+.reminder-bell{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#a78a5b,#806944);color:#fffaf0;font-size:1.35rem;box-shadow:0 6px 15px rgba(128,105,68,.18)}
+.reminder-card h2{margin:2px 0 5px;color:var(--cw-ink);font-size:clamp(1.2rem,3vw,1.55rem);font-weight:500;letter-spacing:-.035em}
+.reminder-intro{margin:0;color:var(--cw-muted);font-size:.86rem;line-height:1.65}
+.reminder-times{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.reminder-time{display:inline-flex;align-items:center;justify-content:center;min-width:68px;padding:8px 12px;border:1px solid rgba(167,138,91,.25);border-radius:999px;background:rgba(255,255,255,.68);color:var(--cw-forest-deep);font:700 .78rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.reminder-card-bottom{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.reminder-card-bottom p{flex:1 1 210px;margin:0;color:var(--cw-muted);font:500 .76rem/1.55 system-ui,sans-serif}
+.reminder-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(167,138,91,.16);color:#82776a;font:500 .68rem/1.55 system-ui,sans-serif}
+body[data-theme="dark"] .reminder-card{background:linear-gradient(125deg,#2c332c,#262d27 78%,#302a24);border-color:rgba(211,154,130,.23)}
+body[data-theme="dark"] .reminder-card h2{color:var(--cw-ink)}
+body[data-theme="dark"] .reminder-time{background:rgba(255,255,255,.06);border-color:rgba(211,154,130,.25);color:#e6c9ae}
+body[data-theme="dark"] .reminder-note{color:#b8ad9e;border-color:rgba(211,154,130,.16)}
+@media(max-width:600px){.reminder-card{padding:17px;border-radius:18px}.reminder-card-bottom{align-items:stretch;flex-direction:column}.reminder-card-bottom .button{width:100%}.reminder-times{gap:7px}.reminder-time{min-width:calc(33.333% - 6px);flex:1}}

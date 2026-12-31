@@ -50,6 +50,7 @@ const polishCss = fs.readFileSync("bundle/polish.css", "utf8");
 const polishJs = fs.readFileSync("bundle/polish.js", "utf8");
 const profileCss = fs.readFileSync("bundle/profile.css", "utf8");
 const profileJs = fs.readFileSync("bundle/profile.js", "utf8");
+const remindersJs = fs.readFileSync("bundle/reminders.js", "utf8");
 if (!html.includes('id="caminho-polish-style"')) {
   html = html.replace("</head>", `<style id="caminho-polish-style">\n${polishCss}\n</style>\n</head>`);
 }
@@ -62,6 +63,9 @@ if (!html.includes('id="caminho-profile-system"')) {
 }
 if (!html.includes('id="caminho-polish-motion"')) {
   html = html.replace("</body>", `<script id="caminho-polish-motion">\n${polishJs}\n</script>\n</body>`);
+}
+if (!html.includes('id="caminho-reminders"')) {
+  html = html.replace("</body>", `<script id="caminho-reminders">\n${remindersJs}\n</script>\n</body>`);
 }
 fs.writeFileSync(indexPath, html, "utf8");
 

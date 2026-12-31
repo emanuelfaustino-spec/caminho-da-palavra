@@ -103,6 +103,11 @@ replaceOne(
 );
 
 replaceOne(
+  /(<div class="welcome-strip" id="welcomeStrip">[\s\S]*?<\/div>\s*<\/div>)/,
+  '$1<section class="reminder-card" aria-labelledby="reminderHeading"><div class="reminder-card-top"><span class="reminder-bell" aria-hidden="true">◷</span><div><p class="eyebrow">UM CARINHO AO LONGO DO DIA</p><h2 id="reminderHeading">Lembretes de leitura</h2><p class="reminder-intro">Pequenos convites para voltar à Palavra e reservar um momento com Deus.</p></div></div><div class="reminder-times" id="reminderTimes" aria-label="Horários dos lembretes"></div><div class="reminder-card-bottom"><button class="button button-primary" id="reminderEnable" type="button">Ativar notificações</button><p id="reminderStatus" role="status" aria-live="polite">Ative os lembretes e permita as notificações para receber os avisos.</p></div><p class="reminder-note">Os avisos funcionam enquanto o site estiver aberto. Para receber notificações com o navegador totalmente fechado, será necessária uma integração de notificações push.</p></section>',
+  "daily-reminder-card"
+);
+replaceOne(
   /<title>[\s\S]*?<\/title>/,
   "<title>Caminho da Palavra — três modos de leitura bíblica</title>",
   "neutral-browser-title"
