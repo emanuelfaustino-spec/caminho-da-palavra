@@ -357,3 +357,19 @@ body[data-theme="dark"] .sheet-close{background:#26332a;color:var(--cw-ink)}
   .day-sheet .chapter-check-item{min-height:47px}
 }
 @media(prefers-reduced-motion:reduce){.chapter-check-item:before{transition:none}}
+
+/* Em telas estreitas, os sete dias precisam caber no cartão sem criar um segundo mês lateral. */
+@media(max-width:600px){
+  .calendar-weekdays,.calendar-grid{
+    width:100%;
+    min-width:0;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+  }
+  .calendar-day{
+    width:100%;
+    min-width:0;
+    min-height:0;
+    aspect-ratio:1 / .95;
+    padding-inline:0;
+  }
+}
