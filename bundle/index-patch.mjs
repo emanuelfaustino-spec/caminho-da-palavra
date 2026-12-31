@@ -17,7 +17,7 @@ replaceOne(
 );
 replaceOne(
   /(<div class="welcome-strip" id="welcomeStrip">[\s\S]*?<div><strong>)[\s\S]*?(<\/div>\s*<button class="text-button")/,
-  "$1Comece por hoje.<p>Leia, marque e continue quando voltar.</p>$2",
+  "$1Comece por hoje.</strong><p>Leia, marque e continue quando voltar.</p>$2",
   "welcome-strip"
 );
 replaceOne(
