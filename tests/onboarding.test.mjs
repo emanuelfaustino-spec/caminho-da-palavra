@@ -68,5 +68,3 @@ test("o build incorpora o sistema de escolha de modalidade no HTML publicado", (
   assert.match(build, /bundle\/plan-style\.js/);
   assert.match(build, /caminho-plan-style-onboarding/);
 });
-
-\n

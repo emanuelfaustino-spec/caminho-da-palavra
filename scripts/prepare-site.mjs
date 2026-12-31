@@ -43,9 +43,54 @@ execFileSync(process.execPath, ["bundle/reminder-copy-patch.mjs"], { stdio: "inh
 // Ensure installed PWAs check a fresh service-worker script after each deploy.
 const serviceWorkerPath = path.resolve("public/sw.js");
 let serviceWorker = fs.readFileSync(serviceWorkerPath, "utf8");
-serviceWorker = serviceWorker.replace("caminho-palavra-2027-v1", "caminho-palavra-2027-v2");
-if (!serviceWorker.includes("caminho-palavra-2027-v2")) {
+serviceWorker = serviceWorker.replace("caminho-palavra-2027-v1", "caminho-palavra-2027-v3");
+if (!serviceWorker.includes("caminho-palavra-2027-v3")) {
   throw new Error("Não foi possível atualizar a versão do cache offline.");
+}
+const oldFetchHandler = `self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(request).then(cached => cached || fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match('./index.html')))
+  );
+});`;
+const freshFetchHandler = `self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  const isAppCode = /\\/(?:app|books|plan)\\.js$/.test(url.pathname);
+  const preferNetwork = request.mode === 'navigate' || isAppCode;
+  event.respondWith((async () => {
+    const cached = await caches.match(request);
+    if (!preferNetwork) {
+      if (cached) return cached;
+      try {
+        const response = await fetch(request);
+        if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+        return response;
+      } catch { return caches.match('./index.html'); }
+    }
+    try {
+      const response = await fetch(request, { cache: 'no-cache' });
+      if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+      return response;
+    } catch {
+      if (cached) return cached;
+      if (request.mode === 'navigate') return caches.match('./index.html');
+      throw new Error('Recurso indisponível offline: ' + url.pathname);
+    }
+  })());
+});`;
+if (serviceWorker.includes(oldFetchHandler)) {
+  serviceWorker = serviceWorker.replace(oldFetchHandler, freshFetchHandler);
+} else {
+  throw new Error("Não foi possível aplicar a atualização segura do cache offline.");
 }
 fs.writeFileSync(serviceWorkerPath, serviceWorker, "utf8");
 fs.appendFileSync(serviceWorkerPath, "\n// Caminho da Palavra build marker: " + (process.env.COMMIT_REF || process.env.DEPLOY_ID || Date.now()) + "\n", "utf8");
