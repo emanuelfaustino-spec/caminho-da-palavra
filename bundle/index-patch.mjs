@@ -102,5 +102,27 @@ replaceOne(
   "opening-prayer-before-reading"
 );
 
+replaceOne(
+  /<title>[\s\S]*?<\/title>/,
+  "<title>Caminho da Palavra — três modos de leitura bíblica</title>",
+  "neutral-browser-title"
+);
+replaceOne(
+  /<meta name="description" content="[^"]*">/,
+  '<meta name="description" content="Três formas católicas de percorrer os 73 livros da Bíblia: leitura sequencial, plano intercalado de 365 dias e leitura dinâmica, com oração, progresso e Lectio Divina.">',
+  "three-mode-meta-description"
+);
+replaceOne(
+  /(<span class="brand-copy"><strong>Caminho da Palavra<\/strong><small>)[\s\S]*?(<\/small><\/span>)/,
+  "$1UM ANO COM A PALAVRA · 3 MODOS$2",
+  "neutral-brand-tagline"
+);
+
 fs.writeFileSync(file, html, "utf8");
-console.log("Textos da interface simplificados e seletor de modalidades adicionado.");
+const manifestPath = path.resolve("public/manifest.webmanifest");
+const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+manifest.name = "Caminho da Palavra — três modos de leitura bíblica";
+manifest.short_name = "Caminho da Palavra";
+manifest.description = "Três formas católicas de percorrer a Bíblia em 2027: leitura sequencial, plano intercalado de 365 dias e leitura dinâmica. Com oração, progresso por capítulo e Lectio Divina.";
+fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+console.log("Textos da interface atualizados, três modalidades identificadas e seletor de planos adicionado.");
