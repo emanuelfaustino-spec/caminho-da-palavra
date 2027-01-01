@@ -124,6 +124,7 @@
       chip.hidden = true;
       open();
     }
+    window.dispatchEvent(new CustomEvent('cwp:profile-ready'));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', createDialog, { once: true });
   else createDialog();
