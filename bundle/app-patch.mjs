@@ -113,5 +113,32 @@ replaceOnce("  $('#todayReadingTitle').textContent = day.references.join(' · ')
 replaceOnce("const classes = ['week-day', item.isWeekend ? 'weekend' : '', isDayCompleted(item.day) ? 'done' : '', item.day === activeDay ? 'current' : ''].filter(Boolean).join(' ');","const classes = ['week-day', item.isWeekend ? 'weekend' : '', isDayCompleted(item.day) ? 'done' : '', isDayInProgress(item.day) ? 'partial' : '', item.day === activeDay ? 'current' : ''].filter(Boolean).join(' ');","week-partial-progress");
 replaceOnce("const classes = ['calendar-day', day.isWeekend ? 'weekend' : '', isDayCompleted(day.day) ? 'done' : '', day.day === activeDay ? 'selected' : '', day.day === getCurrentDayIndex(new Date()) + 1 ? 'today' : ''].filter(Boolean).join(' ');","const classes = ['calendar-day', day.isWeekend ? 'weekend' : '', isDayCompleted(day.day) ? 'done' : '', isDayInProgress(day.day) ? 'partial' : '', day.day === activeDay ? 'selected' : '', day.day === getLocalPlanDay(new Date()) ? 'today' : ''].filter(Boolean).join(' ');","calendar-local-day-and-partial-progress");
 replaceOnce("const classes = `day-list-item${isDayCompleted(day.day) ? ' done' : ''}`;","const classes = `day-list-item${isDayCompleted(day.day) ? ' done' : isDayInProgress(day.day) ? ' partial' : ''}`;","day-list-partial-progress");
+
+replaceOnce(
+  "function renderHome() {\n  const day = getDay(activeDay);",
+  "function renderPersonalGreeting() {\n  const profile = window.caminhoProfile?.getCurrent?.();\n  const firstName = profile?.name?.trim().split(/\\s+/)[0] || '';\n  const hour = new Date().getHours();\n  const greeting = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';\n  $('#heroGreeting').textContent = firstName ? greeting + ', ' + firstName + '.' : 'Sua caminhada começa aqui.';\n  $('#sheetWelcomeTitle').textContent = firstName ? 'Um encontro com a Palavra, ' + firstName + '.' : 'Um encontro com a Palavra.';\n}\nwindow.addEventListener('cwp:profile-ready', renderPersonalGreeting);\n\nfunction renderHome() {\n  recommendedDay = getLocalPlanDay(new Date());\n  renderPersonalGreeting();\n  const day = getDay(recommendedDay);",
+  "profile-and-calendar-driven-home"
+);
+replaceOnce(
+  "  $('#streakCount').textContent = getStreak(state.completedDays, activeDay - 1);",
+  "  $('#streakCount').textContent = getStreak(state.completedDays, recommendedDay - 1);",
+  "streak-follows-calendar-recommendation"
+);
+replaceOnce(
+  "function renderDaySheet(dayNumber) {\n  const day = getDay(dayNumber);",
+  "function renderDaySheet(dayNumber) {\n  const day = getDay(dayNumber);\n  renderPersonalGreeting();\n  const isTodayRecommendation = dayNumber === getLocalPlanDay(new Date());\n  $('#sheetWelcomeSub').textContent = isTodayRecommendation ? 'A leitura sugerida para hoje' : 'Leitura escolhida no calendário';\n  $('#sheetDayOrdinal').textContent = isTodayRecommendation ? 'HOJE' : 'DIA ' + String(day.day).padStart(2, '0');",
+  "personalized-day-sheet"
+);
+replaceOnce(
+  "  $('#openToday').addEventListener('click', () => renderDaySheet(activeDay));",
+  "  $('#openToday').addEventListener('click', () => renderDaySheet(getLocalPlanDay(new Date())));",
+  "open-today-uses-current-date"
+);
+replaceOnce(
+  "  $('#markToday').addEventListener('click', () => toggleCompleted(activeDay));",
+  "  $('#markToday').addEventListener('click', () => toggleCompleted(getLocalPlanDay(new Date())));",
+  "mark-today-uses-current-date"
+);
+
 fs.writeFileSync(appPath, app, "utf8");
 console.log("App atualizado: data local, progresso por capítulo, migração do progresso antigo e backup compatível.");
