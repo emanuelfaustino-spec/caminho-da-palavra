@@ -26,7 +26,7 @@ replaceOnce(
 
 replaceOnce(
   "let activeDay = getCurrentDayIndex(new Date()) + 1;",
-  "let activeDay = getLocalPlanDay(new Date());",
+  "let activeDay = getLocalPlanDay(new Date());\\nlet recommendedDay = getLocalPlanDay(new Date());",
   "local-day-selection"
 );
 
