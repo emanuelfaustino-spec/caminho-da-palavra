@@ -11,6 +11,16 @@ function replaceOne(pattern, replacement, label) {
 }
 
 replaceOne(
+  /(<div class="hero-copy">)/,
+  '$1<p class="hero-greeting" id="heroGreeting"><span class="hero-greeting-mark" aria-hidden="true">✦</span><span>Sua caminhada com a Palavra</span></p>',
+  "hero-greeting"
+);
+replaceOne(
+  /(<div class="sheet-handle"><\/div>)/,
+  '$1<div class="sheet-welcome" id="sheetWelcome"><span class="sheet-welcome-seal" aria-hidden="true">✦</span><span class="sheet-welcome-copy"><strong id="sheetWelcomeTitle">Um encontro com a Palavra.</strong><small id="sheetWelcomeSub">A leitura sugerida para hoje</small></span><span class="sheet-welcome-ordinal" id="sheetDayOrdinal">HOJE</span></div>',
+  "personal-day-sheet"
+);
+replaceOne(
   /(<p class="hero-lead">)[\s\S]*?(<\/p>)/,
   "$1Um capítulo de cada vez. Uma vida inteira com a Palavra.$2",
   "hero-lead"
