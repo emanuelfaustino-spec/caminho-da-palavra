@@ -51,5 +51,11 @@ jobs:
           grep -q 'Um capítulo de cada vez' public/index.html
           grep -q 'data-toggle-chapter' public/app.js
           grep -q 'getLocalPlanDay' public/app.js
+          grep -q 'recommendedDay' public/app.js
+          grep -q '31 de janeiro corresponde ao dia 31' public/app.js
+          grep -q '1º de fevereiro avança para o dia 32' public/app.js
+          grep -q 'heroGreeting' public/index.html
+          grep -q 'sheetWelcomeTitle' public/index.html
+          grep -q 'cw-clay' public/index.html
           grep -q 'caminho-profile-system' public/index.html
           grep -q 'cwp:profiles' public/index.html
