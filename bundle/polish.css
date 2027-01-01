@@ -266,3 +266,94 @@ body[data-theme="dark"] .button-primary:hover{background:#617d68}
 .week-day.partial i{background:var(--cw-gold);box-shadow:0 0 0 3px rgba(167,138,91,.15)}
 .calendar-day.partial{border-color:rgba(167,138,91,.48);background:rgba(167,138,91,.08)}
 .day-list-item.partial .day-list-status{color:var(--cw-gold)}
+
+
+/* Um único acento adicional: terracota, aplicado à saudação, ao calendário e à leitura. */
+:root{--cw-clay:#a96d57}
+body[data-theme="dark"]{--cw-clay:#d39a82}
+.hero-greeting{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:0 0 14px;padding:7px 12px;border:1px solid rgba(169,109,87,.24);border-radius:999px;background:rgba(169,109,87,.075);color:var(--cw-clay);font:650 .73rem/1.2 system-ui,sans-serif;letter-spacing:.025em}
+.hero-greeting-mark{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(169,109,87,.13);font-size:.8rem}
+body[data-theme="dark"] .hero-greeting{background:rgba(211,154,130,.09);border-color:rgba(211,154,130,.2)}
+
+/* Calendário devocional */
+.calendar-card{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 0%,rgba(169,109,87,.085),transparent 42%),linear-gradient(145deg,rgba(255,253,248,.96),rgba(246,240,229,.9))}
+.calendar-card:before{content:"";position:absolute;top:0;left:20px;right:20px;height:2px;border-radius:5px;background:linear-gradient(90deg,transparent,var(--cw-clay),var(--cw-gold),transparent);opacity:.55}
+.calendar-grid [data-open-day]{position:relative;overflow:hidden;transform-origin:center;animation:cwCalendarIn .38s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--day-index,0)*7ms)}
+@keyframes cwCalendarIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.calendar-day{min-height:52px;border:1px solid rgba(169,109,87,.07);background:linear-gradient(150deg,#fffdf8,#f5f0e6);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+.calendar-day.weekend{background:linear-gradient(145deg,#f8f1e9,#f1e8df)}
+.calendar-day:not(.empty):hover{transform:translateY(-3px) scale(1.025);border-color:rgba(169,109,87,.48);box-shadow:0 8px 18px rgba(91,64,50,.1)}
+.calendar-day.today:not(.selected){border-color:var(--cw-clay);box-shadow:inset 0 0 0 1px rgba(169,109,87,.25),0 0 0 3px rgba(169,109,87,.075);background:linear-gradient(145deg,#fffaf4,#f4e6dc)}
+.calendar-day.today:not(.selected):after{content:"";position:absolute;top:5px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--cw-clay);box-shadow:0 0 0 3px rgba(169,109,87,.12)}
+.calendar-day.selected{border-color:var(--cw-forest);box-shadow:0 6px 16px rgba(38,55,47,.18);background:linear-gradient(145deg,var(--cw-forest),var(--cw-forest-deep));color:#fffdf7}
+.calendar-day.done:not(.selected){border-color:rgba(53,72,63,.22);background:linear-gradient(145deg,rgba(53,72,63,.1),rgba(53,72,63,.035))}
+.calendar-day.partial:not(.selected){border-color:rgba(169,109,87,.48);background:linear-gradient(145deg,rgba(169,109,87,.1),rgba(255,253,248,.88))}
+body[data-theme="dark"] .calendar-card{background:radial-gradient(ellipse at 100% 0%,rgba(211,154,130,.08),transparent 42%),linear-gradient(145deg,#202a23,#19251e)}
+body[data-theme="dark"] .calendar-day{background:linear-gradient(145deg,#29362d,#202c24);border-color:rgba(211,154,130,.08)}
+body[data-theme="dark"] .calendar-day.weekend{background:linear-gradient(145deg,#342f28,#292a24)}
+body[data-theme="dark"] .calendar-day.today:not(.selected){background:linear-gradient(145deg,#3a3029,#292b24);border-color:var(--cw-clay)}
+body[data-theme="dark"] .calendar-day.done:not(.selected){background:rgba(143,186,155,.12)}
+body[data-theme="dark"] .calendar-day.partial:not(.selected){background:rgba(211,154,130,.12);border-color:rgba(211,154,130,.42)}
+@media(prefers-reduced-motion:reduce){.calendar-grid [data-open-day]{animation:none}}
+
+/* Leitura do dia: uma pequena página dentro do próprio caminho. */
+.day-sheet{isolation:isolate;background:radial-gradient(ellipse at 98% 0%,rgba(169,109,87,.12),transparent 19rem),linear-gradient(180deg,#fffdf8 0%,#fbf8f1 100%);border:1px solid rgba(169,109,87,.16);border-bottom:0;box-shadow:0 -24px 70px rgba(39,43,35,.22)}
+.day-sheet:before{content:"";position:absolute;z-index:-1;top:0;left:7%;right:7%;height:2px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--cw-clay),var(--cw-gold),transparent);opacity:.68}
+.sheet-welcome{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 38px 22px 0;padding:13px 15px;border:1px solid rgba(169,109,87,.19);border-radius:17px;background:linear-gradient(115deg,rgba(169,109,87,.105),rgba(255,253,248,.8) 70%);box-shadow:0 7px 22px rgba(78,57,43,.045)}
+.sheet-welcome-seal{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#b97c65,#915742);color:#fff8ef;font-size:1.05rem;box-shadow:0 6px 14px rgba(145,87,66,.18)}
+.sheet-welcome-copy{display:grid;gap:4px;min-width:0}
+.sheet-welcome-copy strong{color:var(--cw-forest-deep);font:500 clamp(.98rem,3vw,1.16rem)/1.2 Georgia,serif;letter-spacing:-.02em}
+.sheet-welcome-copy small{color:var(--cw-clay);font:700 .59rem/1.3 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.sheet-welcome-ordinal{padding:7px 9px;border:1px solid rgba(169,109,87,.23);border-radius:999px;background:rgba(255,253,248,.75);color:var(--cw-clay);font:750 .62rem/1 system-ui,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.day-sheet .eyebrow{color:var(--cw-clay);letter-spacing:.15em}
+.day-sheet h2{max-width:94%;font-size:clamp(1.7rem,4vw,2.15rem);line-height:1.12;letter-spacing:-.045em}
+.sheet-subtitle{font:500 .8rem/1.5 system-ui,sans-serif;color:var(--cw-muted)}
+.chapter-progress{gap:12px;margin:2px 0 14px;color:var(--cw-forest-deep)}
+.chapter-progress>span:first-child{font:650 .71rem system-ui,sans-serif;color:var(--cw-clay);white-space:nowrap}
+.chapter-progress-track{height:6px;background:rgba(169,109,87,.12)}
+.chapter-progress-track i{background:linear-gradient(90deg,var(--cw-clay),var(--cw-gold),var(--cw-forest))}
+.chapter-checklist{gap:9px;margin-bottom:17px}
+.chapter-check-item{position:relative;overflow:hidden;min-height:51px;padding:10px 12px;border:1px solid rgba(169,109,87,.13);border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(247,242,233,.8));box-shadow:0 4px 12px rgba(56,51,42,.035)}
+.chapter-check-item:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--cw-clay);transform:scaleY(0);transform-origin:center;transition:transform .2s ease}
+.chapter-check-item:hover{border-color:rgba(169,109,87,.42);box-shadow:0 8px 18px rgba(91,64,50,.075)}
+.chapter-check-item:hover:before{transform:scaleY(1)}
+.chapter-check-item.done{border-color:rgba(53,72,63,.23);background:linear-gradient(145deg,rgba(53,72,63,.09),rgba(255,253,248,.9))}
+.chapter-check-item.done:before{background:var(--cw-forest);transform:scaleY(1)}
+.chapter-check-mark{width:24px;height:24px;flex-basis:24px;border-color:rgba(169,109,87,.38);color:white}
+.chapter-check-item.done .chapter-check-mark{background:var(--cw-forest);border-color:var(--cw-forest)}
+.chapter-check-label{font-size:.86rem}
+.chapter-check-state{font-size:.66rem;color:var(--cw-clay)}
+.sheet-book-context{position:relative;overflow:hidden;border:1px solid rgba(169,109,87,.17);border-radius:17px;background:linear-gradient(130deg,#f7f0e6,#fffdf8 75%);box-shadow:0 8px 22px rgba(65,56,43,.04)}
+.sheet-book-context:before{content:"";position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cw-clay),var(--cw-gold))}
+.sheet-book-context small{color:var(--cw-clay);letter-spacing:.14em}
+.sheet-book-context strong{font-size:1.3rem;color:var(--cw-forest-deep)}
+.sheet-book-context p{font-size:.79rem;line-height:1.75;color:#6d7168}
+.sheet-prompt{border:1px solid rgba(169,109,87,.15);background:linear-gradient(120deg,rgba(169,109,87,.11),rgba(167,138,91,.09));border-radius:15px}
+.sheet-prompt span{display:grid;place-items:center;flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:rgba(169,109,87,.13);color:var(--cw-clay)}
+.sheet-prompt p{color:#765647;font-size:1rem;line-height:1.6}
+.sheet-actions{gap:10px;padding-top:3px}
+.sheet-actions .button-primary{background:linear-gradient(110deg,var(--cw-forest),#435b4c);box-shadow:0 9px 22px rgba(38,55,47,.18)}
+.sheet-actions .button-quiet{background:rgba(255,253,248,.72)}
+.sheet-close{background:rgba(255,253,248,.82);box-shadow:0 3px 10px rgba(46,41,32,.06)}
+body[data-theme="dark"] .day-sheet{background:radial-gradient(ellipse at 98% 0%,rgba(211,154,130,.1),transparent 19rem),linear-gradient(180deg,#202a23 0%,#17221c 100%);border-color:rgba(211,154,130,.16)}
+body[data-theme="dark"] .sheet-welcome{background:linear-gradient(115deg,rgba(211,154,130,.12),rgba(32,42,35,.8) 70%);border-color:rgba(211,154,130,.2)}
+body[data-theme="dark"] .sheet-welcome-copy strong{color:var(--cw-ink)}
+body[data-theme="dark"] .sheet-welcome-ordinal{background:rgba(32,42,35,.8);border-color:rgba(211,154,130,.28)}
+body[data-theme="dark"] .chapter-check-item{background:linear-gradient(145deg,#29362d,#202a23);border-color:rgba(211,154,130,.14)}
+body[data-theme="dark"] .chapter-check-item.done{background:linear-gradient(145deg,rgba(143,186,155,.16),#202a23)}
+body[data-theme="dark"] .sheet-book-context{background:linear-gradient(130deg,#2a332a,#202a23);border-color:rgba(211,154,130,.18)}
+body[data-theme="dark"] .sheet-book-context p{color:#c4c0b4}
+body[data-theme="dark"] .sheet-prompt{background:linear-gradient(120deg,rgba(211,154,130,.14),rgba(201,168,117,.09));border-color:rgba(211,154,130,.16)}
+body[data-theme="dark"] .sheet-prompt p{color:#e3c2b2}
+body[data-theme="dark"] .sheet-close{background:#26332a;color:var(--cw-ink)}
+@media(max-width:600px){
+  .sheet-welcome{grid-template-columns:36px minmax(0,1fr) auto;gap:9px;margin-right:39px;padding:10px}
+  .sheet-welcome-seal{width:35px;height:35px;border-radius:12px}
+  .sheet-welcome-copy strong{font-size:.93rem}
+  .sheet-welcome-copy small{font-size:.52rem}
+  .sheet-welcome-ordinal{font-size:.55rem;padding:6px 7px}
+  .day-sheet{max-height:91dvh;padding-top:22px}
+  .day-sheet .chapter-checklist{grid-template-columns:1fr}
+  .day-sheet .chapter-check-item{min-height:47px}
+}
+@media(prefers-reduced-motion:reduce){.chapter-check-item:before{transition:none}}
