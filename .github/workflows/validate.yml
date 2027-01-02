@@ -1,0 +1,103 @@
+name: Validate Caminho da Palavra
+
+on:
+  pull_request:
+  push:
+    branches: [main, "preview/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Reconstruct site package
+        run: |
+          node -e "const fs=require('node:fs'); const b=fs.readFileSync('bundle/site-bundle.b64','utf8').trim(); fs.writeFileSync('.site-bundle.zip', Buffer.from(b,'base64'));"
+          unzip -q .site-bundle.zip -d .deploy-source
+      - name: Run reading-plan tests
+        working-directory: .deploy-source/caminho-da-palavra-2027
+        run: npm test
+      - name: Verify essential PWA files
+        run: |
+          test -s .deploy-source/caminho-da-palavra-2027/index.html
+          test -s .deploy-source/caminho-da-palavra-2027/sw.js
+          test -s .deploy-source/caminho-da-palavra-2027/manifest.webmanifest
+          test -s .deploy-source/caminho-da-palavra-2027/assets/icon-192.png
+      - name: Build the Netlify publish directory
+        run: node scripts/prepare-site.mjs
+      - name: Verify the final static output
+        run: |
+          test -s public/index.html
+          grep -q 'caminho-polish-style' public/index.html
+          grep -q 'caminho-polish-motion' public/index.html
+          grep -q 'prefers-reduced-motion' public/index.html
+          grep -q 'cwp-reminder-dialog' public/index.html
+          grep -q 'Mantenha esta página aberta' public/index.html
+          grep -q '06:00' public/index.html
+          grep -q '13:00' public/index.html
+      - name: Verify all reading plans
+        run: node --test tests/plan-modes.test.mjs
+      - name: Verify saved reading position
+        run: node --test tests/resume.test.mjs
+      - name: Check application scripts and reminders
+        run: |
+          node --check public/app.js
+          node --check bundle/app-patch.mjs
+          node --check bundle/index-patch.mjs
+          node --check bundle/plan-modes-patch.mjs
+          node --check bundle/resume-patch.mjs
+          node --check bundle/reminder-copy-patch.mjs
+          node --check bundle/plan-style.js
+          node --check bundle/polish.js
+          node --check bundle/profile.js
+          node --check bundle/reminders.js
+          grep -q 'completedChapters' public/app.js
+          grep -q 'Leitura concluída' public/app.js
+          grep -q 'Um capítulo de cada vez' public/index.html
+          grep -q 'data-toggle-chapter' public/app.js
+          grep -q 'getLocalPlanDay' public/app.js
+          grep -q 'recommendedDay' public/app.js
+          grep -q '31 de janeiro corresponde ao dia 31' public/app.js
+          grep -q '1º de fevereiro avança para o dia 32' public/app.js
+          grep -q 'heroGreeting' public/index.html
+          grep -q 'sheetWelcomeTitle' public/index.html
+          grep -q 'cw-clay' public/index.html
+          grep -q 'grid-template-columns:repeat(7,minmax(0,1fr))' public/index.html
+          grep -q 'data-plan-mode="interleaved"' public/index.html
+          grep -q 'data-plan-mode="dynamic"' public/index.html
+          grep -q 'sheetOpeningPrayerText' public/index.html
+          grep -q 'switchReadingPlan' public/app.js
+          grep -q 'DYNAMIC_PLAN' public/plan.js
+          grep -q 'DYNAMIC_PLAN_REPEAT_SLOTS' public/plan.js
+          grep -q 'Leitura dinâmica' public/app.js
+          grep -q ':plan-365' public/app.js
+          grep -q ':plan-dynamic' public/app.js
+          grep -q 'caminho-profile-system' public/index.html
+          grep -q 'cwp:profiles' public/index.html
+          grep -q 'reminderEnable' public/index.html
+          grep -q 'caminho-reminders' public/index.html
+          grep -q 'assets/icon.svg' public/index.html
+          grep -q 'readingResume' public/app.js
+          grep -q 'lectioResume' public/app.js
+          grep -q 'data-resume-current' public/app.js
+          grep -q 'cwpReminderAccept' public/index.html
+          grep -q 'permissionPromptResolved' public/index.html
+          grep -q 'o Chrome já permite notificações neste aparelho' public/index.html
+          node --test tests/reminders.test.mjs
+          node --check tests/resume.test.mjs
+
+      - name: Verify reading-style onboarding and mobile cache refresh
+        run: |
+          grep -q 'caminho-plan-style-onboarding' public/index.html
+          grep -q 'cwp:reminder-prompt-resolved' public/index.html
+          grep -q 'caminho-palavra-2027-v2' public/sw.js
+          node --check bundle/plan-style.js
+          node --test tests/onboarding.test.mjs

@@ -1,0 +1,16 @@
+# Local Netlify folder
+.netlify
+
+# Reconstructed source and generated publish output
+/.deploy-source/
+/.inspect-source/
+/.inspect-site.zip
+/.site-bundle.zip
+/public/
+
+# Temporary local smoke tests and logs
+/_reminder-browser-check.mjs
+/_reminder-http.err
+/_reminder-http.log
+/_two-plans-http.err
+/_two-plans-http.log
